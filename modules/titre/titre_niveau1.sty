@@ -1,0 +1,95 @@
+%%% PART — version avec retour à la ligne du titre
+% --- soul : réglages & robustesse dans les signets PDF
+\usepackage{soul}
+
+%%%
+
+% Neutraliser \ul dans les signets hyperref
+\pdfstringdefDisableCommands{%
+  \def\ul#1{#1}%
+}
+
+% Robuste pour titres/ToC
+% Soulignement sous tout le bloc (multi-lignes ok)
+
+\newcommand{\underlinetitle}[1]{\ul{#1}}
+
+\newlength{\PartAvail}
+
+\newcommand{\taggedparttitle}[1]{%
+  % H1 pour la structure 
+  \tagstructbegin{tag=H1}%
+  \tagmcbegin{tag=Span}%
+  #1%
+  \tagmcend
+  \tagstructend
+}
+
+
+\newcommand{\parttitlewithbox}[1]{%
+  \setul{0.25ex}{1pt}
+  \setulcolor{background2}
+  \begingroup
+  \phantom{\taggedparttitle{#1}}%
+  
+  % -- Mesure de la largeur du numéro de partie (incluant le tiret) --
+  \newlength{\PartNumW}
+  \settowidth{\PartNumW}{{\robotoCondensed \mdseries \fontsize{15}{17} \selectfont \thepart}}
+
+  % -- Dimensions
+  \pgfmathsetlengthmacro{\RectW}{0.5em}  % largeur du pavé à droite
+  \pgfmathsetlengthmacro{\PadR}{0.6em}   % espace entre texte et pavé
+
+  % Largeur dispo pour le texte = \linewidth - pavé - marge - largeur du numéro
+  \setlength{\PartAvail}{\dimexpr\linewidth-\RectW-\PadR-\PartNumW\relax}
+  
+  \begin{tikzpicture}[baseline=(t.base)]
+    % --- Numéro de la partie ---
+    \node[anchor=base west, inner sep=0pt] (num) 
+      {{\robotoCondensed \mdseries \fontsize{15}{17} \selectfont \color{primarycolor}\thepart}};
+      
+    % --- Titre de la partie ---
+    \node[anchor=base west, inner sep=0pt, text width=\PartAvail, align=left] (t) at (num.base east)
+      {{\color{black}\ul{#1}}};
+      
+    % --- Pavé à droite ---
+    \path[
+      fill=primarycolor,
+      rounded corners=0.25em
+    ]
+      ($(t.north east)+(\PadR,0)$)
+        rectangle
+      ($(t.south east)+(\PadR+\RectW,0)$);
+  \end{tikzpicture}%
+  \endgroup
+}
+
+% Formatage de \part (saut de page ok pour \part et \part*)
+
+% --- retirer le saut de page automatique de \part
+\usepackage{titlesec}
+\titleclass{\part}{straight} % <- au lieu de "page"
+
+% flag "première part ?"
+\newif\iffirstpart
+\firstparttrue
+
+% --- MODIFICATION : Gestion du saut de page AVANT la commande \part ---
+% Nécessite le package etoolbox (déjà chargé dans votre préambule)
+\preto{\part}{%
+  \iffirstpart
+    \global\firstpartfalse % pas de saut pour la toute première partie
+  \else
+    \clearpage             % saut de page forcé avant que l'ancre ne soit créée
+  \fi
+}
+
+\titleformat{\part}[hang]
+  {\bfseries\fontsize{23}{26}\selectfont}
+  {}{1.5pt}{%
+    \vspace*{-2cm}% <- ajuste ici
+    \PlaceAnchor
+    \parttitlewithbox
+  }
+  
+\titlespacing*{\part}{0.2cm}{0cm}{0cm}

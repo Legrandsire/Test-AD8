@@ -1,0 +1,82 @@
+
+
+%% COULEUR
+
+\usepackage{xcolor}
+
+% 1. Choix de la matière
+% maths, agregmusique, concoursBanqueFrance
+\newcommand{\doctype}{\codeFormation} % changer ici selon besoin
+
+\definecolor{colorURL}{HTML}{262D7D}
+
+
+% 2. Définir une macro qui charge les couleurs selon la valeur de \doctype
+\makeatletter
+\newcommand{\loadcharte}{%
+  \@ifundefined{doctype@colors@\doctype}{%
+    % si type inconnu, couleur par défaut
+    \definecolor{primarycolor}{HTML}{005EB8}
+    \definecolor{secondarycolor}{HTML}{9754B8}
+    \definecolor{background1}{HTML}{E8F1FA}
+    \definecolor{background2}{HTML}{FAF3FD}
+  }{%
+    % sinon appel à la macro spécifique
+    \csname doctype@colors@\doctype\endcsname
+  }%
+}
+
+% 3. Définir les macros pour chaque charte graphique
+
+\newcommand{\doctype@colors@maths}{%
+    \definecolor{primarycolor}{HTML}{C63C15}
+    \definecolor{secondarycolor}{HTML}{005EB8}
+    \definecolor{background1}{HTML}{FCECE7}
+    \definecolor{background2}{HTML}{E8F1FA}
+}
+
+%Agrégation Musique
+
+\newcommand{\doctype@colors@}{%
+    \definecolor{primarycolor}{HTML}{005EB8}
+    \definecolor{secondarycolor}{HTML}{9754B8}
+    \definecolor{background1}{HTML}{E8F1FA}
+    \definecolor{background2}{HTML}{FAF3FD}
+}
+
+\newcommand{\doctype@colors@}{%
+    \definecolor{primarycolor}{HTML}{005EB8}
+    \definecolor{secondarycolor}{HTML}{9754B8}
+    \definecolor{background1}{HTML}{E8F1FA}
+    \definecolor{background2}{HTML}{FAF3FD}
+}
+
+%Concours Banque de France
+
+\newcommand{\doctype@colors@}{%
+    \definecolor{primarycolor}{HTML}{007681}
+    \definecolor{secondarycolor}{HTML}{E5F1F2}
+    \definecolor{background1}{HTML}{AE2573}
+    \definecolor{background2}{HTML}{F7E8F1}
+}
+
+%Actualité
+
+\newcommand{\doctype@colors@}{%
+    \definecolor{primarycolor}{HTML}{AE2573}
+    \definecolor{secondarycolor}{HTML}{005F61}
+    \definecolor{background1}{HTML}{F7E7FA}
+    \definecolor{background2}{HTML}{E5EFEF}
+}
+
+
+\newcommand{\doctype@colors@DGFIP}{%
+    \definecolor{primarycolor}{HTML}{007681}
+    \definecolor{secondarycolor}{HTML}{AE2573}
+    \definecolor{background1}{HTML}{E5F1F2}
+    \definecolor{background2}{HTML}{F7E8F1}
+}
+
+\loadcharte
+
+\makeatother
